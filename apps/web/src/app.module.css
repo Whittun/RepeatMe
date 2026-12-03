@@ -156,10 +156,10 @@
 .historyRow { display: flex; align-items: center; gap: 20px; border-top: 1px solid #e0d2bf; padding: 16px 0; color: #937b86; font-size: 12px; }
 .historyRow small { margin-left: auto; font-size: 10px; }
 .successText { color: #4d8068; }
-.queueList { max-height: 50vh; overflow: auto; margin: 20px 0; }
-.queueList > div { display: flex; align-items: center; gap: 13px; border-top: 1px solid #dfcdb7; padding: 14px 0; font-size: 12px; }
-.queueList .status { margin-left: auto; }
-.queueList strong { font-weight: 600; overflow-wrap: anywhere; }
+.queueList { max-height: 50vh; overflow-y: auto; overflow-x: hidden; scrollbar-gutter: stable; padding-inline-end: 14px; margin: 20px 0; }
+.queueList > div { display: grid; grid-template-columns: 2.5ch minmax(0, 1fr) max-content; align-items: center; gap: 13px; border-top: 1px solid #dfcdb7; padding: 14px 0; font-size: 12px; }
+.queueList .status { justify-self: end; }
+.queueList strong { min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
 .sessionProgress { height: 15px; border: 2px solid #786176; padding: 2px; background: #e8decc; margin: 20px 0 32px; }
 .sessionProgress > span { display: block; height: 100%; background: #e9944e; transition: width .2s steps(8); }
 .reviewCard { max-width: 840px; margin: auto; padding: 38px; border: 2px solid #352e3c; background: #fffaf0; box-shadow: 5px 5px 0 #c2aca5; }
@@ -204,7 +204,7 @@
   .reviewBanner { padding: 24px; min-height: 315px; align-items: flex-start; margin-bottom: 26px; }.reviewBanner h2 { font-size: 16px; }.reviewBanner p { max-width: 70%; font-size: 11px; margin-bottom: 26px; }.heroArt { position: absolute; right: 5px; bottom: 27px; width: 145px; height: 130px; }.heroContent { width: 100%; }.reviewBanner .primary { position: relative; z-index: 1; }.heroLabel { font-size: 10px; }.reviewBanner::before { inset: 7px; }
   .legend { grid-template-columns: repeat(2, 1fr); }.sectionHeading { gap: 10px; }.sectionHeading h2 { font-size: 16px; }.sectionHeading p:not(.eyebrow) { font-size: 10px; }.pill { font-size: 11px; padding: 4px 6px; }.panel { padding: 20px 18px; }.empty { align-items: flex-start; }.empty > div:nth-child(2) { flex: 1; }.empty h2 { font-size: 16px; }.empty p:not(.eyebrow) { font-size: 11px; }.empty .eyebrow { font-size: 10px; }
   .footer { padding: 0 18px; }.footer > span:last-child { font-size: 9px; }.sourceFields { flex-wrap: wrap; }.sourceFields input:first-child { width: 100%; }.sourceFields input:nth-child(2) { flex: 1; }.modal { padding: 23px 20px; width: calc(100% - 28px); }.modalHeader h2 { font-size: 16px; }.formFooter { flex-wrap: wrap; }.formFooter > .actions { flex-wrap: wrap; }.form h3 small { display: block; margin-left: 0; margin-top: 4px; }
-  .queueList > div { flex-wrap: wrap; gap: 8px; }.queueList .status { margin-left: 22px; width: 100%; }.answerButtons { gap: 12px; }.answerButtons button { font-size: 12px; padding: 14px 8px; }.savedResult { padding: 16px; }.savedResult p { align-items: flex-start; }.sessionSummary { padding: 30px 22px; margin: 20px 0; }.sessionSummary h1 { font-size: 24px; }.reviewCard h1 { font-size: 24px; }.resultCounts { gap: 40px; }
+  .queueList > div { grid-template-columns: 2.5ch minmax(0, 1fr); gap: 8px 13px; }.queueList .status { grid-column: 2; justify-self: start; }.answerButtons { gap: 12px; }.answerButtons button { font-size: 12px; padding: 14px 8px; }.savedResult { padding: 16px; }.savedResult p { align-items: flex-start; }.sessionSummary { padding: 30px 22px; margin: 20px 0; }.sessionSummary h1 { font-size: 24px; }.reviewCard h1 { font-size: 24px; }.resultCounts { gap: 40px; }
 }
 @media (max-width: 400px) {
   .heroArt { display: none; }
