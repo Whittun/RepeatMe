@@ -27,12 +27,16 @@ class KnowledgeController {
 ] })
 class AppModule {}
 
-async function bootstrap() {
+export async function createApp() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
   app.useBodyParser('json', { limit: '10mb' });
   app.enableCors({ origin: process.env.WEB_ORIGIN ?? 'http://localhost:5173' });
   app.useGlobalPipes(new ValidationPipe({ transform: true, whitelist: true, forbidNonWhitelisted: true }));
-  app.enableShutdownHooks();
-  await app.listen(Number(process.env.PORT ?? 3001), '127.0.0.1');
+  return app;
 }
-bootstrap().catch(error => { console.error(error); process.exit(1); });
+if (require.main === module) {
+  createApp().then(async app => {
+    app.enableShutdownHooks();
+    await app.listen(Number(process.env.PORT ?? 3001), '127.0.0.1');
+  }).catch(error => { console.error(error); process.exit(1); });
+}

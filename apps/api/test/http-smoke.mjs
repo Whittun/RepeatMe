@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { config } from 'dotenv';
-import { fileURLToPath } from 'node:url';
-config({ path: fileURLToPath(new URL('../../../.env', import.meta.url)) });
-const base = process.env.API_URL ?? `http://127.0.0.1:${process.env.PORT ?? 3001}/api`;
+// Only the isolated runner may provide the API address. Never fall back to the user's server.
+assert.match(process.env.REPEATME_HTTP_TEST_DATABASE ?? '', /^repeatme_http_test_[a-f0-9]{32}$/,
+  'Run npm run test:http to create a disposable test database and API.');
+assert(process.env.API_URL, 'The isolated API address is required.');
+const base = process.env.API_URL;
 async function request(path, method = 'GET', body, expected = 200) {
   const r = await fetch(`${base}/${path}`, { method, headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
   const text = await r.text();

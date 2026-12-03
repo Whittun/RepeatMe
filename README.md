@@ -37,7 +37,7 @@ Stop the application with **Ctrl+C** and the database with `docker compose stop`
 npm run build             # Build frontend and backend
 npm test                  # Review rules, dates, folder and ZIP readers
 npm run test:integration  # Requires PostgreSQL; uses a separate test database
-npm run test:http         # Requires a running API; cleans up its test records
+npm run test:http         # Requires PostgreSQL; creates its own test database and API
 ```
 
 Connection settings are in the root `.env`. Vite reads the API `PORT` from the same file; restart `npm run dev` after changing it. If Windows rejects port 3001 with `EACCES`, choose an available port such as 3101 in `.env`.

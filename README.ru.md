@@ -37,7 +37,7 @@ npm run dev
 npm run build             # Сборка frontend и backend
 npm test                  # Повторения, даты, чтение папок и ZIP
 npm run test:integration  # Нужна работающая БД; создаётся отдельная тестовая БД
-npm run test:http         # Нужен запущенный API; тестовые объекты очищаются
+npm run test:http         # Нужна PostgreSQL; поднимаются отдельные тестовые БД и API
 ```
 
 Настройки подключения — в корневом `.env`. Vite читает `PORT` API из того же файла; после изменения перезапустите `npm run dev`. Если Windows запрещает порт 3001 с ошибкой `EACCES`, укажите в `.env` доступный порт, например 3101.

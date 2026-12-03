@@ -9,7 +9,7 @@
     "db:revert": "typeorm-ts-node-commonjs migration:revert -d src/data-source.ts",
     "test": "vitest run",
     "test:integration": "ts-node test/integration.ts",
-    "test:http": "node test/http-smoke.mjs"
+    "test:http": "ts-node test/http-integration.ts"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.0", "@nestjs/core": "^11.0.0", "@nestjs/platform-express": "^11.0.0",

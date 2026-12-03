@@ -41,7 +41,7 @@ npm run test:http
 
 The integration test requires PostgreSQL at `DATABASE_URL` and permission to create databases (provided by the Compose user). It creates a uniquely named test database and drops it afterward, leaving application data untouched. It checks migrations and rollback, category cycles, nested statistics, nonempty category deletion, atomic writes, request retries, moving cards with history, and streak resets.
 
-The HTTP smoke test requires a running API. It creates its own category and card, checks the persistence workflow, and cleans up only those test objects. It does not replace visual browser verification.
+The HTTP smoke test requires PostgreSQL and permission to create databases. It creates a uniquely named disposable database, applies migrations, and starts its own API on an automatically assigned local port. It never uses the running application API. The test database is dropped in a final cleanup even if request-level cleanup fails. Run it through `npm run test:http`; the raw smoke script rejects execution without the isolated runner's configuration. It does not replace visual browser verification.
 
 Build outputs: `apps/api/dist` and `apps/web/dist`. After building, start the API with `npm run start -w @repeatme/api`. Use `npm run preview -w @repeatme/web` to preview the frontend build locally. A permanent frontend deployment needs a static server with `/api` proxying.
 
